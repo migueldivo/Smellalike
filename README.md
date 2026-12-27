@@ -27,6 +27,6 @@ A browser extension for Chrome, Edge and Firefox. Lookups run on your computer, 
 
 `node --test`
 
-## Data license
+## License
 
-`extension/perfumes.gz` is adapted from [Fragrantica Perfumes](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes) by ledecanteur. Fields were removed, and different spellings of the same note were merged and grouped into families. The original and this adapted file are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): credit the source, no commercial use, and share changes under the same license. This project is not affiliated with Fragrantica.
+[CC BY-NC-SA 4.0](LICENSE.md): credit the source, no commercial use, and share changes under the same license. The perfume data is adapted from [Fragrantica Perfumes](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes) by ledecanteur. This project is not affiliated with Fragrantica.
