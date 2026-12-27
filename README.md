@@ -1,3 +1,5 @@
+<img src="logo.svg" width="96" alt="Smellalike logo: a serif S above three match bars">
+
 # Smellalike
 
 Browser extension that finds perfumes similar to the one you're viewing on Fragrantica, or one you search for. Lookups run on your computer, using a trimmed copy of the [Kaggle Fragrantica dataset](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes).
