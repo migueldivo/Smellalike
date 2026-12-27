@@ -19,7 +19,7 @@ let touring = false;
 
 function show(heading, ...nodes) {
   $("view").replaceChildren(heading, ...nodes.filter(Boolean));
-  const focusTarget = $("view").querySelector("h1");
+  const focusTarget = $("view").querySelector("h1") ?? heading;
   focusTarget.tabIndex = -1;
   // Focusing would otherwise scroll the title and search box out of view.
   focusTarget.focus({ preventScroll: true });
@@ -226,10 +226,8 @@ function showSaved() {
   leaveSearch = showSaved;
   $("query").value = "";
   const list = Object.values(saved).sort((a, b) => a.name.localeCompare(b.name));
-  show(el("h1", { textContent: "Saved perfumes" }),
-    list.length
-      ? el("ul", {}, ...list.map((perfume) => pickItem(perfume)))
-      : el("p", { textContent: "Search for a perfume, or open one on Fragrantica and click this button again." }));
+  if (list.length) show(el("h1", { textContent: "Saved perfumes" }), el("ul", {}, ...list.map((perfume) => pickItem(perfume))));
+  else show(el("p", { textContent: "Search for a perfume, or open one on Fragrantica and click this button again." }));
 }
 
 function showResults() {

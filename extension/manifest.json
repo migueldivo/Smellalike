@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Smellalike",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Find perfumes similar to the one you're viewing, and save the ones you like.",
   "permissions": ["activeTab", "storage"],
   "content_security_policy": {
