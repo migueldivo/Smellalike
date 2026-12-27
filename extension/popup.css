@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #141415);
+  --raised: light-dark(#f4f4f5, #232325);
+  --line: light-dark(rgb(23 23 23 / 0.1), rgb(237 237 237 / 0.1));
+  --text: light-dark(#171717, #ededed);
+  --secondary: light-dark(#525252, #a1a1a6);
+  --muted: light-dark(#6b6b6b, #8e8e94);
+  --partial: light-dark(#2b7a9b, #6bb8d6);
+  --accent: light-dark(#9a5b13, #e0a458);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 400px; margin: 0; padding: 16px; background: var(--page); color: var(--text); font: 14px/20px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+p, h1, h2, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+b { font-weight: 500; color: var(--text); }
+a { color: inherit; text-decoration: none; }
+a:hover, .pick:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1:focus-visible { outline: none; }
+
+button, input { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); height: 36px; padding: 0 12px; }
+button { cursor: pointer; transition: background-color 150ms, color 150ms; }
+button:hover { background: var(--line); }
+.title { font: 500 18px/24px "Iowan Old Style", Charter, Georgia, serif; }
+html { scroll-padding-top: 72px; }
+form { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; margin: 0 -16px; padding: 12px 16px; background: var(--page); }
+input { flex: 1; min-width: 0; }
+input::placeholder { color: var(--muted); }
+
+.row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.row > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.name { font-weight: 500; }
+.brand { color: var(--secondary); }
+.meta { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+.icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.icon:hover { background: var(--raised); color: var(--text); }
+.icon svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon[aria-pressed="true"] { color: var(--accent); }
+.icon[aria-pressed="true"] svg { fill: currentColor; }
+
+#error { color: light-dark(#dc2626, #ff6b70); }
+#error:not(:empty) { margin-top: 12px; }
+#view { margin-top: 8px; }
+h1 { font: 500 26px/32px "Iowan Old Style", Charter, Georgia, serif; }
+#view > h1 + * { margin-top: 12px; }
+
+dl { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 8px; font-size: 12px; line-height: 16px; }
+dl > div { display: flex; gap: 4px; }
+dt, .scale { color: var(--muted); }
+dl + .meta { margin-top: 4px; }
+li > .meta { margin-top: 4px; }
+.match + dl, .match + .meta { margin-top: 12px; }
+
+header dl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; padding: 12px 0; border-block: 1px solid var(--line); }
+header dl > div { flex-direction: column; gap: 4px; }
+header dd { font-size: 20px; line-height: 24px; font-weight: 500; }
+header .scale { font-size: 12px; font-weight: 400; }
+header dl + .meta { margin-top: 12px; }
+.own-notes { margin-top: 8px; font-size: 13px; color: var(--secondary); }
+
+section { margin-top: 32px; }
+h2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+section ul { margin-top: 12px; }
+li { padding: 16px 0; border-top: 1px solid var(--line); }
+
+.detail { margin-top: 4px; font-size: 13px; color: var(--secondary); }
+summary { cursor: pointer; }
+.match { margin-top: 12px; font-size: 13px; }
+.match summary { list-style: none; }
+.match summary::-webkit-details-marker { display: none; }
+.match-head { display: flex; gap: 8px; margin-bottom: 4px; color: var(--secondary); }
+.view { margin-left: auto; font-size: 12px; color: var(--muted); }
+summary:hover .view { color: var(--text); }
+.view::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 2px 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+[open] > summary .view::after { margin-bottom: 0; transform: rotate(225deg); }
+.strip { display: flex; gap: 2px; }
+.strip span { flex: 1; height: 8px; border-radius: 2px; }
+.strip .none, .line.none::before { border: 1px solid light-dark(#b4b4b8, #55555a); }
+.strip .full, .line.full::before, .bar span { background: var(--accent); }
+.strip .partial, .line.partial::before { background: var(--partial); }
+.bar { display: block; height: 8px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; }
+.bar .example-fill { width: 57%; }
+.line { display: block; position: relative; margin-top: 8px; padding-left: 16px; color: var(--secondary); }
+.line::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 2px; }
+
+.more { width: 100%; }
+.editions { margin-top: 12px; font-size: 13px; color: var(--secondary); }
+.editions ul { margin-top: 12px; font-size: 14px; color: var(--text); }
+.pick { height: auto; padding: 0; border: 0; border-radius: 4px; background: none; text-align: left; }
+.pick:hover { background: none; }
+.pick .meta { display: block; margin-top: 4px; }
+
+header dl > div { position: relative; }
+header dt { display: flex; align-items: center; gap: 4px; }
+.info { display: grid; place-items: center; width: 20px; height: 20px; margin: -2px 0; padding: 0; border: 0; background: none; color: var(--muted); }
+.info:hover { background: none; color: var(--text); }
+.info svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tip { position: absolute; top: calc(100% + 4px); left: 0; z-index: 1; width: 200px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); visibility: hidden; opacity: 0; transition: opacity 150ms; }
+/* The last two columns open leftwards to stay inside the popup. */
+header dl > div:nth-child(n + 3) .tip { left: auto; right: 0; }
+.info:hover + .tip, .info:focus-visible + .tip { visibility: visible; opacity: 1; }
+
+.top { align-items: center; }
+#show-tour, .quiet { height: 28px; padding: 0 8px; border-color: transparent; background: none; color: var(--secondary); font-size: 13px; }
+#show-tour { margin-right: -8px; }
+#show-tour:hover, .quiet:hover { background: var(--raised); color: var(--text); }
+.primary { border-color: transparent; background: var(--text); color: var(--page); font-weight: 500; }
+.primary:hover { background: var(--secondary); }
+article { min-height: 304px; margin-top: 16px; }
+.saved-example, .compare-example { flex: none; margin-top: 2px; }
+.saved-example { fill: var(--accent); }
+.compare-example { fill: none; stroke: var(--secondary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+article > * + * { margin-top: 12px; }
+article > p:not(.meta), article li { color: var(--secondary); }
+article li { padding: 12px 0; }
+article li b { display: block; }
+.example .match:first-child { margin-top: 0; }
+.example { padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.tour-nav { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.tour-nav .meta { flex: 1; }
+.tour-nav .quiet { height: 36px; font-size: 14px; }
+footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+footer a { text-decoration: underline; text-underline-offset: 2px; }

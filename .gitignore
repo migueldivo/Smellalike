@@ -1,0 +1,5 @@
+# Source dataset, about 695 MB. GitHub rejects files over 100 MB.
+/data/
+# Built with web-ext, see README.md
+/dist/
+.DS_Store
