@@ -27,17 +27,22 @@ function show(heading, ...nodes) {
 }
 
 // shortcut: saved perfumes stay in this browser, use storage.sync if they should follow the user's account
-async function toggleSaved({ id, name, brand }) {
-  try {
-    const next = (await chrome.storage.local.get({ saved: {} })).saved;
-    if (next[id]) delete next[id];
-    else next[id] = { id, name, brand };
-    await chrome.storage.local.set({ saved: next });
-    saved = next;
-    $("error").textContent = "";
-  } catch {
-    $("error").textContent = "Couldn't update your saved perfumes. Try again.";
-  }
+// One at a time, so two quick saves can't overwrite each other.
+let saving = Promise.resolve();
+function toggleSaved({ id, name, brand }) {
+  saving = saving.then(async () => {
+    try {
+      const next = (await chrome.storage.local.get({ saved: {} })).saved;
+      if (next[id]) delete next[id];
+      else next[id] = { id, name, brand };
+      await chrome.storage.local.set({ saved: next });
+      saved = next;
+      $("error").textContent = "";
+    } catch {
+      $("error").textContent = "Couldn't update your saved perfumes. Try again.";
+    }
+  });
+  return saving;
 }
 
 function saveButton(perfume) {

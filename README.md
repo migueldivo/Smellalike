@@ -11,9 +11,20 @@ A browser extension for Chrome, Edge and Firefox. Lookups run on your computer, 
 
 ## Install
 
+[Download the project](https://github.com/migueldivo/Smellalike/archive/refs/heads/main.zip) and unzip it, then:
+
 - **Chrome or Edge:** open `chrome://extensions` or `edge://extensions`, turn on Developer mode, choose **Load unpacked** and pick the `extension` folder.
 - **Firefox (until you restart it):** open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick `extension/manifest.json`.
-- **Firefox (permanent):** run `npx web-ext build -s extension -a dist -o`, then submit the zip from `dist` at https://addons.mozilla.org/developers/ with **On your own** distribution. Mozilla returns a signed file to install.
+
+## Use
+
+- Open a perfume on Fragrantica and click the Smellalike button, or click it anywhere and search by name.
+- Results are ranked by whether people say two perfumes smell alike. Shared notes and accords fill the gaps when there are few votes.
+- Use the arrows to compare two perfumes on Fragrantica, and the bookmark to save one.
+
+## Privacy
+
+There are no accounts, ads or tracking. Lookups and saved perfumes stay on your computer, and Fragrantica only opens when you click a link to it. See the [privacy policy](PRIVACY.md).
 
 ## Refresh the data
 
@@ -21,7 +32,12 @@ A browser extension for Chrome, Edge and Firefox. Lookups run on your computer, 
 2. Run `node scripts/build-data.mjs`.
 3. Run `node --test` and `node scripts/check-ranking.mjs`. When this was written, 76% of known dupes ranked in the top 10.
 4. Reload the extension.
-5. For the signed Firefox version, raise `version` in `extension/manifest.json`, then build and submit a new zip as described under Install. Mozilla rejects a version it has already seen.
+
+## Publish a new version
+
+1. Raise `version` in `extension/manifest.json`. The stores reject a version they have already seen.
+2. Run `npx web-ext build -s extension -a dist -o`.
+3. Upload the zip from `dist` to the existing listing on [addons.mozilla.org](https://addons.mozilla.org/developers/) or the [Chrome Web Store](https://chrome.google.com/webstore/devconsole).
 
 ## Test
 
