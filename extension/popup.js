@@ -79,7 +79,7 @@ const fragranticaLink = (perfume, ...content) =>
   }, ...content);
 
 const pickItem = (perfume, extra) =>
-  el("li", { className: "row" },
+  el("li", { className: "row pick-row" },
     el("button", { type: "button", className: "pick", onclick: () => showPerfume(perfume.id) },
       ...nameAndBrand(perfume),
       extra && el("span", { className: "meta", textContent: extra })),
@@ -119,12 +119,12 @@ const accordNames = (accords) => accords.map((id) => data.accords[id]).join(", "
 
 function matchSection(heading, result, bar, { full, partial, missing, extra }) {
   const line = (className, label, text) => text && el("span", { className: `line ${className}` }, el("b", { textContent: `${label} ` }), text);
-  return el("details", { className: "match" },
+  const view = el("span", { className: "view", textContent: `View ${heading.toLowerCase()}` });
+  return el("details", { className: "match", ontoggle: (event) => { view.textContent = `${event.target.open ? "Hide" : "View"} ${heading.toLowerCase()}`; } },
     el("summary", {},
-      el("span", { className: "match-head" }, el("b", { textContent: heading }), el("span", { textContent: result }),
-        el("span", { className: "view", textContent: `View ${heading.toLowerCase()}` })),
+      el("span", { className: "match-head" }, el("b", { textContent: heading }), el("span", { textContent: result }), view),
       bar),
-    line("full", "Full", full), line("partial", "Partial", partial), line("none", "Missing", missing), line("extra", "Adds", extra));
+    line("full", "Same", full), line("partial", "Similar", partial), line("none", "Missing", missing), line("extra", "Extra", extra));
 }
 
 function noteSection(target, { perfume, shared, related, exact }) {
@@ -134,10 +134,10 @@ function noteSection(target, { perfume, shared, related, exact }) {
   const kind = (note) => (shared.includes(note) ? "full" : partial.has(note) ? "partial" : "none");
   const ofKind = (wanted) => noteNames(target.notes.filter((note) => kind(note) === wanted));
 
-  let result = `${shared.length} of ${target.notes.length} match`;
+  let result = `${shared.length} of ${target.notes.length} the same`;
   if (exact) result = "Exactly the same";
   else if (!shared.length && !related.length) result = "None in common";
-  else if (related.length) result += `, ${related.length} partly`;
+  else if (related.length) result += `, ${related.length} similar`;
 
   // Same order as the target's notes, so strips can be compared from one result to the next.
   const strip = el("span", { className: "strip", ariaHidden: "true" },
@@ -227,14 +227,14 @@ function showSaved() {
   $("query").value = "";
   const list = Object.values(saved).sort((a, b) => a.name.localeCompare(b.name));
   if (list.length) show(el("h1", { textContent: "Saved perfumes" }), el("ul", {}, ...list.map((perfume) => pickItem(perfume))));
-  else show(el("p", { textContent: "Search for a perfume, or open one on Fragrantica and click this button again." }));
+  else show(el("p", { textContent: "Search for a perfume, or open one on Fragrantica and click the Smellalike button in your toolbar." }));
 }
 
 function showResults() {
   // Built on first use, so opening a perfume page doesn't wait for it.
   search ??= createSearch(perfumes);
   const found = search($("query").value);
-  const nothing = `Nothing close to that name. Perfumes added after ${data.captured} aren't included.`;
+  const nothing = `Nothing close to that name. Perfumes added since ${data.captured} aren't included.`;
   // Not show(): focus has to stay in the search box while typing.
   $("view").replaceChildren(
     found.length
@@ -252,7 +252,7 @@ function start() {
 
 function showTour(step = 0) {
   touring = true;
-  $("search").hidden = $("show-tour").hidden = true;
+  $("search").hidden = $("show-tour").hidden = $("credit").hidden = true;
   const steps = $("tour").content.children;
   const isLast = step === steps.length - 1;
   const button = (textContent, onclick, className = "") => el("button", { type: "button", textContent, onclick, className });
@@ -266,7 +266,7 @@ function showTour(step = 0) {
 
 function endTour() {
   touring = false;
-  $("search").hidden = $("show-tour").hidden = false;
+  $("search").hidden = $("show-tour").hidden = $("credit").hidden = false;
   chrome.storage.local.set({ toured: true }).catch(console.error);
   if (perfumes) start();
   else showLoading();
@@ -313,6 +313,8 @@ try {
   if (!stored.toured) showTour();
 
   data = await loading;
+  data.accords = data.accords.map((name) => name.replace(/\b[a-z]/g, (letter) => letter.toUpperCase()));
+  data.captured = new Date(data.captured).toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" });
   const decoded = data.perfumes.map(decode);
   byId = new Map(decoded.map((perfume) => [perfume.id, perfume]));
   perfumes = decoded;
