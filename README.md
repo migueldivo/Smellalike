@@ -11,6 +11,12 @@ A browser extension for Chrome, Edge and Firefox. Lookups run on your computer, 
 
 ## Install
 
+**Firefox:** [get Smellalike from Firefox Add-ons](https://addons.mozilla.org/addon/smellalike/).
+
+**Google Chrome:** a store version is being worked on. Until then, install it manually.
+
+### Manual install
+
 [Download the project](https://github.com/migueldivo/Smellalike/archive/refs/heads/main.zip) and unzip it, then:
 
 - **Chrome or Edge:** open `chrome://extensions` or `edge://extensions`, turn on Developer mode, choose **Load unpacked** and pick the `extension` folder.
