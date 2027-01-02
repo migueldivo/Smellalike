@@ -13,7 +13,7 @@ A browser extension for Chrome, Edge and Firefox. Lookups run on your computer, 
 
 **Firefox:** [get Smellalike from Firefox Add-ons](https://addons.mozilla.org/addon/smellalike/).
 
-**Google Chrome:** a store version is being worked on. Until then, install it manually.
+**Google Chrome:** [get Smellalike from the Chrome Web Store](https://chromewebstore.google.com/detail/Smellalike/lafkjhnniicgmfhoddakfggbmgapgkhl).
 
 ### Manual install
 
